@@ -49,8 +49,9 @@ export function detectSpeechSegments(samples, sampleRate, options = {}) {
   const keep = [];
   let cursor = 0;
   for (const [sStart, sEnd] of silentRuns) {
-    const cutStart = Math.min(duration, sStart + paddingSec);
-    const cutEnd = Math.max(cutStart, sEnd - paddingSec);
+    // No padding at the file edges: a leading/trailing silence run is cut entirely.
+    const cutStart = sStart <= 0 ? 0 : Math.min(duration, sStart + paddingSec);
+    const cutEnd = sEnd >= duration ? duration : Math.max(cutStart, sEnd - paddingSec);
     if (cutStart > cursor) keep.push({ start: cursor, end: cutStart });
     cursor = Math.max(cursor, cutEnd);
   }
