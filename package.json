@@ -1,0 +1,20 @@
+{
+  "name": "webaudio-cmx3600-edl-kit",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency WebAudio RMS silence segment detector and non-destructive CMX 3600 .EDL / Audacity label exporter for Premiere Pro & DaVinci Resolve.",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "keywords": [
+    "webaudio",
+    "edl",
+    "cmx3600",
+    "silence-removal",
+    "podcast",
+    "audio-dsp"
+  ],
+  "license": "MIT",
+  "homepage": "https://removesilencefromaudio.com/"
+}
